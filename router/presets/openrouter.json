@@ -1,0 +1,44 @@
+{
+  "LOG": true,
+  "HOST": "127.0.0.1",
+  "PORT": 3456,
+
+  "transformers": [
+    {
+      "path": "$HOME/.claude-bridge/extensions/trim-tool-output.js",
+      "options": { "maxChars": 8000, "headChars": 2000, "tailChars": 2000 }
+    }
+  ],
+
+  "CUSTOM_ROUTER_PATH": "$HOME/.claude-bridge/extensions/fallback.js",
+
+  "Providers": [
+    {
+      "name": "openrouter",
+      "api_base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "api_key": "$OPENROUTER_API_KEY",
+      "models": [
+        "moonshotai/kimi-k2",
+        "qwen/qwen3-coder",
+        "deepseek/deepseek-chat-v3",
+        "z-ai/glm-4.6",
+        "anthropic/claude-sonnet-4",
+        "google/gemini-2.0-pro-exp"
+      ],
+      "transformer": { "use": ["openrouter", "trim-tool-output"] }
+    }
+  ],
+
+  "Router": {
+    "default": "openrouter,moonshotai/kimi-k2",
+    "background": "openrouter,qwen/qwen3-coder",
+    "longContext": "openrouter,deepseek/deepseek-chat-v3",
+    "longContextThreshold": 60000
+  },
+
+  "Fallback": {
+    "default": ["openrouter,moonshotai/kimi-k2", "openrouter,qwen/qwen3-coder"],
+    "background": ["openrouter,qwen/qwen3-coder", "openrouter,deepseek/deepseek-chat-v3"],
+    "longContext": ["openrouter,deepseek/deepseek-chat-v3", "openrouter,google/gemini-2.0-pro-exp"]
+  }
+}

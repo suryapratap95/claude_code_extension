@@ -1,0 +1,61 @@
+{
+  "LOG": true,
+  "HOST": "127.0.0.1",
+  "PORT": 3456,
+
+  "transformers": [
+    {
+      "path": "$HOME/.claude-bridge/extensions/trim-tool-output.js",
+      "options": { "maxChars": 8000, "headChars": 2000, "tailChars": 2000 }
+    }
+  ],
+
+  "CUSTOM_ROUTER_PATH": "$HOME/.claude-bridge/extensions/fallback.js",
+
+  "Providers": [
+    {
+      "name": "openrouter",
+      "api_base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "api_key": "$OPENROUTER_API_KEY",
+      "models": [
+        "anthropic/claude-sonnet-4",
+        "anthropic/claude-opus-4-7",
+        "anthropic/claude-haiku-4-5",
+        "moonshotai/kimi-k2",
+        "qwen/qwen3-coder",
+        "deepseek/deepseek-chat-v3",
+        "z-ai/glm-4.6",
+        "google/gemini-2.0-pro-exp",
+        "perplexity/sonar-pro"
+      ],
+      "transformer": { "use": ["openrouter", "trim-tool-output"] }
+    },
+    {
+      "name": "ollama-local",
+      "api_base_url": "http://localhost:11434/v1/chat/completions",
+      "api_key": "ollama",
+      "models": [
+        "qwen3-coder:30b",
+        "deepseek-coder:33b",
+        "glm-4.5-air"
+      ],
+      "transformer": { "use": ["trim-tool-output"] }
+    }
+  ],
+
+  "Router": {
+    "default": "openrouter,anthropic/claude-sonnet-4",
+    "think": "openrouter,anthropic/claude-opus-4-7",
+    "background": "ollama-local,qwen3-coder:30b",
+    "longContext": "openrouter,google/gemini-2.0-pro-exp",
+    "webSearch": "openrouter,perplexity/sonar-pro",
+    "longContextThreshold": 60000
+  },
+
+  "Fallback": {
+    "default": ["openrouter,anthropic/claude-sonnet-4", "openrouter,moonshotai/kimi-k2", "ollama-local,qwen3-coder:30b"],
+    "think": ["openrouter,anthropic/claude-opus-4-7", "openrouter,anthropic/claude-sonnet-4"],
+    "background": ["ollama-local,qwen3-coder:30b", "openrouter,qwen/qwen3-coder"],
+    "longContext": ["openrouter,google/gemini-2.0-pro-exp", "openrouter,deepseek/deepseek-chat-v3"]
+  }
+}

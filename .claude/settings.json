@@ -1,0 +1,30 @@
+{
+  "_comment": "Claude Code project settings. Hooks fire automatically at the events configured below. Skills load on demand when referenced by name.",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "_comment": "Blocks dangerous bash commands BEFORE they run. Returns exit code 1 to block, 0 to allow.",
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/block-dangerous-commands.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "_comment": "Logs every file edit to .claude/edit-log.txt. Non-blocking. Provides an audit trail.",
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".claude/hooks/notify-on-edit.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "LOG": true,
+  "HOST": "127.0.0.1",
+  "PORT": 3456,
+
+  "transformers": [
+    {
+      "path": "$HOME/.claude-bridge/extensions/trim-tool-output.js",
+      "options": { "maxChars": 8000, "headChars": 2000, "tailChars": 2000 }
+    }
+  ],
+
+  "CUSTOM_ROUTER_PATH": "$HOME/.claude-bridge/extensions/fallback.js",
+
+  "Providers": [
+    {
+      "name": "ollama-local",
+      "api_base_url": "http://localhost:11434/v1/chat/completions",
+      "api_key": "ollama",
+      "models": [
+        "qwen3-coder:30b",
+        "deepseek-coder:33b",
+        "glm-4.5-air",
+        "llama3.1:8b"
+      ],
+      "transformer": { "use": ["trim-tool-output"] }
+    },
+    {
+      "name": "openrouter",
+      "api_base_url": "https://openrouter.ai/api/v1/chat/completions",
+      "api_key": "$OPENROUTER_API_KEY",
+      "models": [
+        "moonshotai/kimi-k2",
+        "qwen/qwen3-coder",
+        "deepseek/deepseek-chat-v3",
+        "google/gemini-2.0-pro-exp"
+      ],
+      "transformer": { "use": ["openrouter", "trim-tool-output"] }
+    }
+  ],
+
+  "Router": {
+    "default": "ollama-local,qwen3-coder:30b",
+    "background": "ollama-local,llama3.1:8b",
+    "longContext": "openrouter,google/gemini-2.0-pro-exp",
+    "longContextThreshold": 32000
+  },
+
+  "Fallback": {
+    "default": ["ollama-local,qwen3-coder:30b", "openrouter,moonshotai/kimi-k2"],
+    "background": ["ollama-local,llama3.1:8b", "ollama-local,qwen3-coder:30b"],
+    "longContext": ["openrouter,google/gemini-2.0-pro-exp", "openrouter,deepseek/deepseek-chat-v3"]
+  }
+}

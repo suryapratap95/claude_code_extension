@@ -1,0 +1,34 @@
+{
+  "name": "@100x/open-claude-bridge",
+  "version": "0.1.0",
+  "description": "Branded fork of bridge-ai/claude-bridge — opinionated presets, tiered fallback, and a tool-output trim transformer.",
+  "bin": {
+    "cbridge": "bin/cbridge.js"
+  },
+  "files": [
+    "bin",
+    "extensions",
+    "presets",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node bin/cbridge.js --install-extensions || true"
+  },
+  "dependencies": {
+    "@bridge-ai/claude-bridge": "^2.0.0"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "router",
+    "llm",
+    "openrouter",
+    "ollama",
+    "fallback"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
